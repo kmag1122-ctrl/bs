@@ -1,0 +1,6 @@
+{
+  "name": "BS-Boost",
+  "description": "Smart BlueStacks 5 auto-optimizer companion dashboard with real hardware profiling, safe bluestacks.conf presets, backup and restore, Windows automation scripts, and .exe packaging guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

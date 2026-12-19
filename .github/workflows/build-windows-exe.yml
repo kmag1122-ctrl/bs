@@ -1,0 +1,62 @@
+name: Build Windows .exe Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-electron-installer:
+    name: BS-Boost Setup (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron builder tools
+        run: npm install -D electron electron-builder
+
+      - name: Build frontend and server bundle
+        run: |
+          npm run build
+          npx esbuild server.ts --bundle --platform=node --format=cjs --external:vite --outfile=dist-server.cjs
+
+      - name: Package BS-Boost-Setup.exe
+        run: npx electron-builder --win nsis --config electron-builder.json --publish never
+
+      - name: Upload Windows Installer (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: BS-Boost-Setup-Windows
+          path: release/*.exe
+
+  build-tray-watcher:
+    name: Lightweight Tray Watcher (.exe)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build BS-Boost-Watcher.exe
+        run: |
+          pip install pystray pillow psutil pyinstaller
+          pyinstaller --onefile --noconsole --name BS-Boost-Watcher scripts/bs-boost-tray.py
+
+      - name: Upload Tray Watcher (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: BS-Boost-Watcher-Windows
+          path: dist/BS-Boost-Watcher.exe

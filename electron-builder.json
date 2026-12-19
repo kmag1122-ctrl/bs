@@ -1,0 +1,39 @@
+{
+  "appId": "com.bsboost.optimizer",
+  "productName": "BS-Boost",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "electron/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "dist",
+      "to": "app-dist"
+    },
+    {
+      "from": "dist-server.cjs",
+      "to": "app-server/dist-server.cjs"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "requestedExecutionLevel": "requireAdministrator"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "BS-Boost",
+    "artifactName": "BS-Boost-Setup-${version}.exe"
+  }
+}
